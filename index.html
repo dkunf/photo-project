@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="lt">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Photo Catalogue</title>
+    <title>Vėriniai</title>
 
     <style>
       * {
@@ -246,7 +246,7 @@
 
   <body>
     <header>
-      <h1>Photo Catalogue</h1>
+      <h1>Vėriniai</h1>
       <div id="count">Loading...</div>
     </header>
 
@@ -325,10 +325,10 @@
             info.className = "item-info";
 
             const number = document.createElement("span");
-            number.textContent = "Item " + (index + 1);
+            number.textContent = "Vėrinys " + (index + 1);
 
             const count = document.createElement("span");
-            count.textContent = group.images.length + " photos";
+            count.textContent = group.images.length + " nuotr.";
 
             info.append(number, count);
             card.append(img, info);
@@ -355,7 +355,7 @@
         document.body.style.overflow = "hidden";
 
         document.getElementById("viewer-title").textContent =
-          "Item " + (groupIndex + 1);
+          "Vėrinys " + (groupIndex + 1);
 
         thumbnails.replaceChildren();
 
@@ -390,7 +390,7 @@
         });
 
         document.getElementById("viewer-title").textContent =
-          "Photo " + (currentIndex + 1) + " / " + total;
+          "Nuotrauka " + (currentIndex + 1) + " / " + total;
       }
 
       function closeViewer() {
