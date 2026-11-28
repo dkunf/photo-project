@@ -325,6 +325,26 @@
     </div>
 
     <script>
+      async function countVisit() {
+        try {
+          await fetch("https://ancient-moon-47ce.dkunfchaworl.workers.dev", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              page: location.pathname,
+              timestamp: Date.now(),
+              referrer: document.referrer,
+            }),
+          });
+        } catch (error) {
+          console.error("Analytics error:", error);
+        }
+      }
+
+      countVisit();
+
       const catalogue = document.getElementById("catalogue");
       const viewer = document.getElementById("viewer");
       const mainImage = document.getElementById("main-image");
