@@ -38,19 +38,34 @@
 
       header {
         padding: 20px;
-        background: #222;
+        background: #281a12;
+        background-image: linear-gradient(
+          135deg,
+          #281a12,
+          transparent 40%,
+          rgba(0, 0, 0, 0.06)
+        );
         color: white;
       }
 
       header h1 {
         margin: 0;
         font-size: 24px;
+        text-align: center;
       }
 
       #count {
         color: #aaa;
         font-size: 14px;
         margin-top: 6px;
+        text-align: center;
+      }
+
+      #expl-text {
+        color: #aaa;
+        font-size: 14px;
+        margin-top: 6px;
+        text-align: center;
       }
 
       /* Catalogue grid */
@@ -92,6 +107,7 @@
         padding: 8px;
         display: flex;
         justify-content: space-between;
+        align-items: center;
         font-size: 14px;
       }
 
@@ -266,7 +282,12 @@
   <body>
     <header>
       <h1>Vėriniai</h1>
-      <div id="count">Loading...</div>
+      <!-- <div id="count">Loading...</div> -->
+      <div id="expl-text">
+        Vieno vėrinio kaina: 14eur.
+        <p>Į kainą įeina siuntimas į bet kurį paštomatą Lietuvoje.</p>
+        <p>Perkant 3 ir daugiau: 10eur už vieną, siuntimas nemokamas.</p>
+      </div>
     </header>
 
     <main id="catalogue"></main>
