@@ -36,7 +36,7 @@
           );
       }
 
-      header {
+      /* header {
         padding: 20px;
         background: #281a12;
         background-image: linear-gradient(
@@ -69,6 +69,11 @@
         line-height: 80%;
       }
 
+      #footer {
+        padding: 20px;
+        background: black;
+        color: white;
+      } */
       /* Catalogue grid */
 
       #catalogue {
@@ -281,17 +286,26 @@
   </head>
 
   <body>
-    <header>
-      <h1>Vėriniai</h1>
-      <!-- <div id="count">Loading...</div> -->
-      <div id="expl-text">
+    <!-- <header>
+      <h1>Vėriniai</h1> -->
+    <!-- <div id="count">Loading...</div> -->
+    <!-- <div id="expl-text">
         Vieno vėrinio kaina: 14eur.
         <p>Į kainą įeina siuntimas į bet kurį paštomatą Lietuvoje.</p>
-        <p>Perkant 3 ir daugiau: 10eur už vieną, siuntimas nemokamas.</p>
+        <p>
+          Perkant 2 ir daugiau: 14eur už pirmą, o visi sekantys po 10eur.
+          Siuntimas nemokamas.
+        </p>
       </div>
-    </header>
+    </header> -->
 
     <main id="catalogue"></main>
+
+    <!-- <footer id="footer">
+      <p>tel. 0626 39 892</p>
+
+      <p>email: dkunfchaworl@gmail.com</p>
+    </footer> -->
 
     <div id="viewer" role="dialog" aria-modal="true" aria-label="Photo gallery">
       <div id="viewer-header">
@@ -315,6 +329,7 @@
       const viewer = document.getElementById("viewer");
       const mainImage = document.getElementById("main-image");
       const thumbnails = document.getElementById("thumbnails");
+      // const footer = document.getElementById("footer");
 
       let groups = [];
       let currentGroup = null;
@@ -387,8 +402,13 @@
         }
       }
 
+      // function footerToggle() {
+      //   footer.hidden = !footer.hidden;
+      // }
+
       // Open an item's gallery.
       function openViewer(group, groupIndex) {
+        // footerToggle();
         currentGroup = group;
         currentIndex = 0;
 
@@ -443,6 +463,7 @@
         thumbnails.replaceChildren();
 
         currentGroup = null;
+        // footerToggle();
       }
 
       function previousImage() {
