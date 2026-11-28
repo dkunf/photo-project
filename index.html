@@ -332,9 +332,20 @@
     </div>
 
     <script>
+      function getVisitorId() {
+        let id = localStorage.getItem("visitor_id");
+
+        if (!id) {
+          id = crypto.randomUUID();
+          localStorage.setItem("visitor_id", id);
+        }
+
+        return id;
+      }
+
       async function countVisit() {
         try {
-          await fetch("https://ancient-moon-47ce.dkunfchaworl.workers.dev", {
+          await fetch("https://ancient-moon-47ce.dkunfchaworl.workers.dev/", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -343,6 +354,7 @@
               page: location.pathname,
               timestamp: Date.now(),
               referrer: document.referrer,
+              visitor_id: getVisitorId(),
             }),
           });
         } catch (error) {
